@@ -1,17 +1,69 @@
 ---
-
 ---
 
 <header class="w-full sticky top-0 bg-slate-900 z-50">
- <div class="mx-auto flex justify-center items-center py-5 max-w-6xl px-3">
-
-     <nav class="flex flex-row gap-x-5 text-white/80 flex-wrap">
-         <a href="#top">Inicio</a>
-         <a href="#sobre-mi">Sobre mí</a>
-         <a href="#experiencia">Experiencia</a>
-         <a href="#proyectos">Proyectos</a>
-         <!-- <a href="#contacto">Contacto</a> -->
-     </nav>
- </div>
-
+  <div class="mx-auto flex justify-center items-center py-5 max-w-6xl px-3">
+    <nav class="flex flex-row gap-x-5 text-white/60 flex-wrap">
+      <a href="#top"        class="nav-link transition-colors duration-300 hover:text-white">Inicio</a>
+      <a href="#sobre-mi"   class="nav-link transition-colors duration-300 hover:text-white" data-section="sobre-mi">Sobre mí</a>
+      <a href="#experiencia" class="nav-link transition-colors duration-300 hover:text-white" data-section="experiencia">Experiencia</a>
+      <a href="#proyectos"  class="nav-link transition-colors duration-300 hover:text-white" data-section="proyectos">Proyectos</a>
+    </nav>
+  </div>
 </header>
+
+<script>
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-section]');
+  const homeLink = document.querySelector<HTMLAnchorElement>('.nav-link:not([data-section])');
+
+  const ACTIVE_CLASSES = ['text-white', 'font-semibold'];
+  const INACTIVE_CLASSES = ['text-white/60'];
+
+  function setActive(id: string | null) {
+    navLinks.forEach(link => {
+      link.classList.remove(...ACTIVE_CLASSES);
+      link.classList.add(...INACTIVE_CLASSES);
+    });
+    if (homeLink) {
+      homeLink.classList.remove(...ACTIVE_CLASSES);
+      homeLink.classList.add(...INACTIVE_CLASSES);
+    }
+
+    const activeLink = id
+      ? document.querySelector<HTMLAnchorElement>(`.nav-link[data-section="${id}"]`)
+      : homeLink;
+
+    if (activeLink) {
+      activeLink.classList.add(...ACTIVE_CLASSES);
+      activeLink.classList.remove(...INACTIVE_CLASSES);
+    }
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // Tomamos la sección más visible
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (visible.length > 0) {
+        setActive(visible[0].target.id);
+      }
+    },
+    {
+      rootMargin: '-30% 0px -60% 0px',
+      threshold: 0,
+    }
+  );
+
+  document.querySelectorAll<HTMLElement>('section[id]').forEach(section => {
+    observer.observe(section);
+  });
+
+  // Inicio activo al cargar si estamos arriba del todo
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < 100) setActive(null);
+  }, { passive: true });
+
+  setActive(null); // activa "Inicio" al cargar
+</script>

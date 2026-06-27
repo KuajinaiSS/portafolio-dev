@@ -1,46 +1,39 @@
-# Astro Starter Kit: Basics
+# Portafolio Web
+
+Este proyecto es un portafolio personal desarrollado para mostrar proyectos, experiencia y habilidades, funcionando como un currículum en formato web. Su objetivo es destacar el trabajo y facilitar el contacto profesional.
+
+## Tecnologías utilizadas
+- **Astro**: Framework principal para construir el sitio web.
+- **TailwindCSS**: Utilidad para estilos CSS rápidos y personalizables.
+- **DaisyUI**: Componentes UI sobre TailwindCSS.
+- **TypeScript**: Tipado estático para mayor robustez.
+- **Flowbite**: Componentes adicionales para TailwindCSS.
+- **Sharp**: Procesamiento de imágenes.
+- **pnpm**: Gestor de paquetes recomendado.
+
+## Instalación y ejecución
+
+1. **Clonar el repositorio**
 
 ```sh
-pnpm create astro@latest -- --template basics
+git clone https://github.com/KuajinaiSS/portafolio-dev.git
+cd portafolio-dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+2. **Instalar dependencias** (recomendado usar pnpm)
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+pnpm install
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+3. **Ejecutar en modo desarrollo (hot reload)**
 
-## 🧞 Commands
+```sh
+pnpm dev
+```
 
-All commands are run from the root of the project, from a terminal:
+Esto iniciará el servidor local en `http://localhost:4321` con recarga automática ante cambios.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+---
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Para producción, utiliza `pnpm build` y `pnpm preview`.
