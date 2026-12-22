@@ -5,6 +5,8 @@ import Experience from '../components/Experience.astro';
 import SectionContainer from '../components/SectionContainer.astro';
 import Proyects from '../components/Projects.astro';
 import AboutMe from '../components/AboutMe.astro';
+import DownloadCV from '../components/DownloadCV.astro';
+import T from '../components/T.astro';
 ---
 
 <Layout
@@ -12,18 +14,28 @@ import AboutMe from '../components/AboutMe.astro';
 	description = {"Contrata a Ignacio para crear tu aplicacion web o movil."}
 >
 	<main>
-		<SectionContainer id="sobre-mi" class="w-full mx-auto lg:w-[740px] py-20 px-5 ">
+		<SectionContainer id="sobre-mi" class="w-full mx-auto lg:w-[740px] py-20 px-5 hero-enter">
 			<AboutMe />
 		</SectionContainer>
 
-		<SectionContainer id="experiencia" class="w-full mx-auto lg:w-[740px] py-20 px-5 pt-25">
-			<h2 class="text-3xl font-semiboldbold mb-5 text-white">Mi Experiencia</h2>
+		<SectionContainer id="experiencia" class="w-full mx-auto lg:w-[740px] px-5 pt-25 pb-20 reveal-group">
+			<h2 class="flex items-center gap-3 text-3xl font-semibold mb-5 text-fg">
+				<span class="h-2 w-2 rounded-full bg-copper" aria-hidden="true"></span>
+				<T es="Mi Experiencia" en="My Experience" />
+			</h2>
 			<Experience />
 		</SectionContainer>
 
-		<SectionContainer id="proyectos" class="w-full mx-auto lg:w-[740px] py-20 px-5 pt-25">
-			<h2 id="proyectos" class="text-3xl font-semiboldbold mb-5 text-white">Mis Proyectos</h2>
+		<SectionContainer id="proyectos" class="w-full mx-auto lg:w-[740px] px-5 pt-25 pb-20 reveal-group">
+			<h2 class="flex items-center gap-3 text-3xl font-semibold mb-5 text-fg">
+				<span class="h-2 w-2 rounded-full bg-copper" aria-hidden="true"></span>
+				<T es="Mis Proyectos" en="My Projects" />
+			</h2>
 			<Proyects />
+		</SectionContainer>
+
+		<SectionContainer class="w-full mx-auto lg:w-[740px] px-5 pt-10 pb-24 reveal-group">
+			<DownloadCV />
 		</SectionContainer>
 
 	</main>

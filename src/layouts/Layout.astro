@@ -6,14 +6,29 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="es" data-theme="dark" data-lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0c0a08" />
     <title>{title}</title>
+
+    {/* Antes de pintar: aplica tema e idioma guardados (por defecto oscuro/español) para evitar parpadeo */}
+    <script is:inline>
+      (function () {
+        const theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#faf7f3" : "#0c0a08");
+
+        const lang = localStorage.getItem("lang") === "en" ? "en" : "es";
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang;
+      })();
+    </script>
 
     <script
       src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"
@@ -29,34 +44,63 @@ const { title, description } = Astro.props;
     </main>
 
     <Footer />
+
+    <script>
+      // Revela cada sección (con un leve stagger de sus hijos directos) la
+      // primera vez que entra en pantalla, y no vuelve a animarla después.
+      const groups = document.querySelectorAll<HTMLElement>('.reveal-group');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      );
+      groups.forEach((group) => {
+        group.classList.add('pre-reveal');
+        observer.observe(group);
+      });
+    </script>
   </body>
 </html>
 
 <style is:global>
-  :root {
-    color-scheme: light dark;
-  }
-
   html {
     font-family: "Onest Variable", system-ui, sans-serif;
     scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
   }
 
   body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    /* ⬇️ AQUÍ pegamos tus gradientes de Background */
     background:
-      radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255, 20, 147, 0.15), transparent 50%),
-      radial-gradient(ellipse 160% 130% at 10% 10%, rgba(0, 255, 255, 0.12), transparent 60%),
-      radial-gradient(ellipse 160% 130% at 90% 90%, rgba(138, 43, 226, 0.18), transparent 65%),
-      radial-gradient(ellipse 110% 50% at 80% 30%, rgba(255, 215, 0, 0.08), transparent 40%),
-      #000000;
-    background-attachment: fixed; /* opcional para que se “pegue” al viewport */
+      radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--color-copper) 18%, transparent), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 55%, color-mix(in srgb, var(--color-copper) 10%, transparent), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 10% 85%, color-mix(in srgb, var(--color-copper) 9%, transparent), transparent 55%),
+      var(--color-ink);
+    background-attachment: fixed;
+    transition: background-color 0.2s ease;
   }
 
-  @media (prefers-reduce-motion: reduce) {
+  html[data-theme="light"] body {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--color-copper) 7%, transparent), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 55%, color-mix(in srgb, var(--color-copper) 4%, transparent), transparent 55%),
+      var(--color-ink);
+    background-attachment: fixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }

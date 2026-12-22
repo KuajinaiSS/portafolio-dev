@@ -1,0 +1,10 @@
+---
+/*
+  Texto bilingüe: renderiza ambas versiones y el CSS global oculta la que no
+  corresponde al idioma activo (html[data-lang]). Español por defecto.
+  Uso: <T es="Hola" en="Hello" /> o <T tag="h1" es="..." en="..." />
+*/
+const { es, en, tag = "span", class: className = "" } = Astro.props;
+const Tag = tag;
+---
+<Tag lang="es" class={`i18n-text ${className}`}>{es}</Tag><Tag lang="en" class={`i18n-text ${className}`}>{en}</Tag>

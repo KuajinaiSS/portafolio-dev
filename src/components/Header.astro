@@ -1,37 +1,55 @@
 ---
+import T from "./T.astro";
 ---
 
-<header class="w-full sticky top-0 bg-slate-900 z-50">
-  <div class="mx-auto flex justify-center items-center py-5 max-w-6xl px-3">
-    <nav class="flex flex-row gap-x-5 text-white/60 flex-wrap">
-      <a href="#top"        class="nav-link transition-colors duration-300 hover:text-white">Inicio</a>
-      <a href="#sobre-mi"   class="nav-link transition-colors duration-300 hover:text-white" data-section="sobre-mi">Sobre mí</a>
-      <a href="#experiencia" class="nav-link transition-colors duration-300 hover:text-white" data-section="experiencia">Experiencia</a>
-      <a href="#proyectos"  class="nav-link transition-colors duration-300 hover:text-white" data-section="proyectos">Proyectos</a>
+<header class="w-full sticky top-0 bg-surface/90 backdrop-blur-sm border-b border-copper/10 z-50">
+  <div class="mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-5 max-w-6xl px-3 md:flex-nowrap md:grid md:grid-cols-[1fr_auto_1fr]">
+    <nav class="flex flex-row flex-wrap justify-center gap-x-5 text-fg/60 md:col-start-2">
+      <a href="#sobre-mi"   class="nav-link transition-colors duration-300 hover:text-fg" data-section="sobre-mi"><T es="Sobre mí" en="About" /></a>
+      <a href="#experiencia" class="nav-link transition-colors duration-300 hover:text-fg" data-section="experiencia"><T es="Experiencia" en="Experience" /></a>
+      <a href="#proyectos"  class="nav-link transition-colors duration-300 hover:text-fg" data-section="proyectos"><T es="Proyectos" en="Projects" /></a>
     </nav>
+
+    <div class="flex items-center gap-2 md:col-start-3 md:justify-self-end">
+      <div class="flex flex-col items-center gap-1 text-[10px] leading-tight font-mono sm:flex-row sm:gap-0.5 sm:text-xs">
+        <button type="button" data-lang-option="es" class="lang-option px-1 transition-colors" aria-label="Español">ES</button>
+        <span class="hidden text-fg/20 sm:inline" aria-hidden="true">/</span>
+        <button type="button" data-lang-option="en" class="lang-option px-1 transition-colors" aria-label="English">EN</button>
+      </div>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="flex items-center justify-center size-8 rounded-full border border-fg/10 text-fg/60 hover:text-fg hover:border-copper/40 transition-colors"
+        aria-label="Cambiar a modo claro"
+      >
+        <svg class="theme-icon-sun size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="theme-icon-moon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <script>
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-section]');
-  const homeLink = document.querySelector<HTMLAnchorElement>('.nav-link:not([data-section])');
 
-  const ACTIVE_CLASSES = ['text-white', 'font-semibold'];
-  const INACTIVE_CLASSES = ['text-white/60'];
+  const ACTIVE_CLASSES = ['text-fg', 'font-semibold'];
+  const INACTIVE_CLASSES = ['text-fg/60'];
 
   function setActive(id: string | null) {
     navLinks.forEach(link => {
       link.classList.remove(...ACTIVE_CLASSES);
       link.classList.add(...INACTIVE_CLASSES);
     });
-    if (homeLink) {
-      homeLink.classList.remove(...ACTIVE_CLASSES);
-      homeLink.classList.add(...INACTIVE_CLASSES);
-    }
 
     const activeLink = id
       ? document.querySelector<HTMLAnchorElement>(`.nav-link[data-section="${id}"]`)
-      : homeLink;
+      : null;
 
     if (activeLink) {
       activeLink.classList.add(...ACTIVE_CLASSES);
@@ -60,10 +78,111 @@
     observer.observe(section);
   });
 
-  // Inicio activo al cargar si estamos arriba del todo
-  window.addEventListener('scroll', () => {
-    if (window.scrollY < 100) setActive(null);
-  }, { passive: true });
+  setActive(null);
 
-  setActive(null); // activa "Inicio" al cargar
+  function currentLang(): 'es' | 'en' {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es';
+  }
+
+  // Textos bilingües que viven en atributos (aria-label), no en el DOM visible:
+  // cada elemento trae su propio par data-i18n-aria-es/en, sin diccionario central.
+  function syncAriaLabels() {
+    const lang = currentLang();
+    document.querySelectorAll<HTMLElement>('[data-i18n-aria-es]').forEach((el) => {
+      const value = lang === 'en' ? el.getAttribute('data-i18n-aria-en') : el.getAttribute('data-i18n-aria-es');
+      if (value) el.setAttribute('aria-label', value);
+    });
+  }
+  syncAriaLabels();
+
+  // --- Tema ---
+  const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+  const THEME_TOGGLE_LABELS = {
+    es: { toLight: 'Cambiar a modo claro', toDark: 'Cambiar a modo oscuro' },
+    en: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
+  };
+
+  function syncToggleLabel() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const labels = THEME_TOGGLE_LABELS[currentLang()];
+    themeToggle?.setAttribute('aria-label', isLight ? labels.toDark : labels.toLight);
+  }
+  syncToggleLabel();
+
+  themeToggle?.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncToggleLabel();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta?.setAttribute('content', next === 'light' ? '#faf7f3' : '#0c0a08');
+  });
+
+  // --- Idioma: el texto se desvanece y vuelve a aparecer, no la pantalla entera ---
+  const langToggles = document.querySelectorAll<HTMLButtonElement>('[data-lang-option]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FADE_MS = 160;
+
+  function applyLang(lang: 'es' | 'en') {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    localStorage.setItem('lang', lang);
+    syncToggleLabel();
+    syncAriaLabels();
+  }
+
+  function switchLangAnimated(lang: 'es' | 'en') {
+    // Acotado a .i18n-text: un selector [lang] a secas también matchea <html lang="...">
+    // y animaba la página entera en vez de solo el texto.
+    const outgoing = document.querySelectorAll<HTMLElement>(`.i18n-text[lang="${currentLang()}"]`);
+    const incoming = document.querySelectorAll<HTMLElement>(`.i18n-text[lang="${lang}"]`);
+
+    outgoing.forEach((el) => {
+      el.style.transition = `opacity ${FADE_MS}ms ease`;
+      el.style.opacity = '0';
+    });
+    incoming.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+    });
+
+    setTimeout(() => {
+      applyLang(lang); // acá se produce el swap real (display:none) ya con todo invisible
+      outgoing.forEach((el) => {
+        el.style.opacity = '';
+        el.style.transition = '';
+      });
+
+      void document.body.offsetHeight; // fuerza reflow antes de animar la entrada
+      incoming.forEach((el) => {
+        el.style.transition = `opacity ${FADE_MS}ms ease`;
+      });
+      requestAnimationFrame(() => {
+        incoming.forEach((el) => { el.style.opacity = '1'; });
+      });
+
+      setTimeout(() => {
+        incoming.forEach((el) => {
+          el.style.opacity = '';
+          el.style.transition = '';
+        });
+      }, FADE_MS + 40);
+    }, FADE_MS);
+  }
+
+  langToggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.langOption === 'en' ? 'en' : 'es';
+      if (lang === currentLang()) return;
+
+      if (prefersReducedMotion) {
+        applyLang(lang);
+        return;
+      }
+
+      switchLangAnimated(lang);
+    });
+  });
 </script>

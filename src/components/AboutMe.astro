@@ -1,40 +1,45 @@
 ---
+import { Image } from "astro:assets";
 import yoIgnacio from "../assets/pf picture.png";
 
-import Badge from "./Badge.astro";
 import EmailIcon from "../icons/EmailIcon.astro";
 import GitHubIcon from "../icons/GitHubIcon.astro";
 import LinkedInIcon from "../icons/LinkedInIcon.astro";
 import SocialPill from "./SocialPill.astro";
 import PhoneIcon from "../icons/PhoneIcon.astro";
+import T from "./T.astro";
 ---
 
-<img
-    class="rounded-full size-28 mb-4"
-    src={yoIgnacio.src}
-    alt="ignacio foto"
+<Image
+    class="rounded-full size-28 mb-4 object-cover"
+    src={yoIgnacio}
+    width={112}
+    height={112}
+    alt="Foto de perfil de Ignacio Umaña"
 />
 
-<h1 class="text-white text-5xl font-bold flex flex-row gap-x-4 pb-3">
-	Hola!, Soy Ignacio
+<h1 class="text-fg text-5xl font-bold flex flex-row gap-x-4 pb-3">
+	<T es="Hola!, Soy Ignacio" en="Hi!, I'm Ignacio" />
 </h1>
 <div class="flex justify-left pb-6">
-  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-sm font-medium">
+  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-copper/10 text-copper border border-copper/20 text-sm font-medium">
     <span class="relative flex h-2.5 w-2.5">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-copper"></span>
     </span>
-    Trabajando
+    <T es="Trabajando" en="Currently working" />
   </span>
 </div>
 
 
 <h2 class="text-xl text-pretty">
-	<span class="text-white font-semibold" >Ingeniero Civil en Computación e Informática,</span>
-	<span class="text-yellow-300/85 font-semibold"> Desarrollador FullStack </span>
-	<span class="text-red-300/95"> de Chile,</span>
-	<span class="text-white/80">
-		con experiencia en desarrollo web, microservicios y análisis de datos aplicados a la industria minera, creando soluciones escalables y orientadas al impacto real, entregando valor temprano al cliente mediante despliegues continuos.
+	<span class="text-fg font-semibold"><T es="Ingeniero Civil en Computación e Informática," en="Computer Science Civil Engineer," /></span>
+	<span class="text-copper font-semibold"> <T es="Desarrollador FullStack de Chile," en="Full-Stack Developer from Chile," /></span>
+	<span class="text-fg/80">
+		<T
+			es="con experiencia en desarrollo web, microservicios y análisis de datos aplicados a la industria minera, creando soluciones escalables y orientadas al impacto real, entregando valor temprano al cliente mediante despliegues continuos."
+			en="experienced in web development, microservices and data analysis applied to the mining industry, building scalable solutions focused on real impact and delivering value early through continuous deployment."
+		/>
 	</span>
 </h2>
 

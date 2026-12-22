@@ -17,63 +17,86 @@ const normalizedImages = images.map((item: ImageMetadata | { img: ImageMetadata;
 });
 ---
 
-<div class="carousel w-full" id={id}>
+<div class="carousel w-full" id={id} role="region" aria-roledescription="carousel" data-i18n-aria-es="Capturas del proyecto" data-i18n-aria-en="Project screenshots" aria-label="Capturas del proyecto">
     {normalizedImages.map((img: ImageMetadata, i: number) => (
-        <div class="carousel-item relative w-full">
-            <div class="w-full h-56 md:h-96 flex items-center justify-center bg-base-200">
+        <div class="carousel-item relative w-full" aria-roledescription="slide">
+            <div class="w-full h-56 md:h-96 flex items-center justify-center bg-surface overflow-hidden">
                 <Image
                     src={img}
                     alt={`Imagen ${i + 1} del proyecto`}
-                    class="max-w-full max-h-full object-contain"
+                    class="max-w-full max-h-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                     sizes="(max-width: 768px) 100vw, 800px"
                 />
             </div>
             <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
-                <button 
-                    class="btn btn-circle bg-yellow-300/50 hover:bg-yellow-300 text-black carousel-btn"
+                <button
+                    class="btn btn-circle bg-white/70 hover:bg-copper text-black hover:text-copper-content border border-black/70 backdrop-blur-md carousel-btn"
                     data-slide-index={i === 0 ? normalizedImages.length - 1 : i - 1}
                     data-carousel={id}
                     type="button"
+                    data-i18n-aria-es="Imagen anterior"
+                    data-i18n-aria-en="Previous image"
+                    aria-label="Imagen anterior"
                 >❮</button>
-                <button 
-                    class="btn btn-circle bg-yellow-300/50 hover:bg-yellow-300 text-black carousel-btn"
+                <button
+                    class="btn btn-circle bg-white/70 hover:bg-copper text-black hover:text-copper-content border border-black/70 backdrop-blur-md carousel-btn"
                     data-slide-index={i === normalizedImages.length - 1 ? 0 : i + 1}
                     data-carousel={id}
                     type="button"
+                    data-i18n-aria-es="Imagen siguiente"
+                    data-i18n-aria-en="Next image"
+                    aria-label="Imagen siguiente"
                 >❯</button>
             </div>
         </div>
     ))}
 </div>
 
+{normalizedImages.length > 1 && (
+    <div class="flex justify-center gap-1.5 py-3" role="tablist" data-i18n-aria-es="Seleccionar imagen" data-i18n-aria-en="Select image" aria-label="Seleccionar imagen">
+        {normalizedImages.map((_, i: number) => (
+            <button
+                type="button"
+                class="carousel-dot h-1.5 w-1.5 rounded-full bg-fg/20 transition-all duration-300"
+                data-slide-index={i}
+                data-carousel={id}
+                role="tab"
+                data-i18n-aria-es={`Ir a la imagen ${i + 1} de ${normalizedImages.length}`}
+                data-i18n-aria-en={`Go to image ${i + 1} of ${normalizedImages.length}`}
+                aria-label={`Ir a la imagen ${i + 1} de ${normalizedImages.length}`}
+            ></button>
+        ))}
+    </div>
+)}
+
 <script>
     function initCarousels() {
-        const buttons = document.querySelectorAll('button.carousel-btn');
-        
+        const buttons = document.querySelectorAll('.carousel-btn, .carousel-dot');
+
         buttons.forEach(button => {
             button.replaceWith(button.cloneNode(true));
         });
-        
-        document.querySelectorAll('button.carousel-btn').forEach(button => {
+
+        document.querySelectorAll<HTMLButtonElement>('.carousel-btn, .carousel-dot').forEach(button => {
             button.addEventListener('click', (e) => {
                 e.preventDefault();
-                
+
                 const carouselId = button.getAttribute('data-carousel');
                 const slideIndex = button.getAttribute('data-slide-index');
-                
+
                 if (!carouselId || !slideIndex) return;
-                
+
                 const targetIndex = parseInt(slideIndex);
                 const carousel = document.getElementById(carouselId);
-                
+
                 if (carousel) {
                     const slides = carousel.querySelectorAll('.carousel-item');
                     const targetSlide = slides[targetIndex];
-                    
+
                     if (targetSlide) {
-                        targetSlide.scrollIntoView({ 
+                        targetSlide.scrollIntoView({
                             behavior: 'smooth',
                             block: 'nearest',
                             inline: 'center'
@@ -82,10 +105,42 @@ const normalizedImages = images.map((item: ImageMetadata | { img: ImageMetadata;
                 }
             });
         });
+
+        // Resalta el punto correspondiente a la imagen visible en cada carrusel.
+        document.querySelectorAll<HTMLElement>('.carousel').forEach((carousel) => {
+            const slides = Array.from(carousel.querySelectorAll('.carousel-item'));
+            const dots = carousel.id
+                ? document.querySelectorAll<HTMLButtonElement>(`.carousel-dot[data-carousel="${carousel.id}"]`)
+                : null;
+            if (!dots || dots.length === 0) return;
+
+            const setActiveDot = (index: number) => {
+                dots.forEach((dot, i) => {
+                    const isActive = i === index;
+                    dot.classList.toggle('bg-copper', isActive);
+                    dot.classList.toggle('bg-fg/20', !isActive);
+                    dot.classList.toggle('w-4', isActive);
+                    dot.classList.toggle('w-1.5', !isActive);
+                });
+            };
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries
+                        .filter((e) => e.isIntersecting)
+                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (visible) setActiveDot(slides.indexOf(visible.target));
+                },
+                { root: carousel, threshold: 0.6 }
+            );
+
+            slides.forEach((slide) => observer.observe(slide));
+            setActiveDot(0);
+        });
     }
-    
+
     document.addEventListener('astro:page-load', initCarousels);
-    
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initCarousels);
     } else {

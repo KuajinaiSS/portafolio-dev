@@ -1,0 +1,25 @@
+---
+import T from "./T.astro";
+---
+
+<div class="flex flex-col items-center gap-4 py-10 text-center">
+  <h2 class="text-2xl font-semibold text-fg">
+    <T es="¿Quieres ver más?" en="Want to see more?" />
+  </h2>
+  <p class="max-w-md text-fg/60">
+    <T
+      es="Descarga mi currículum en PDF con el detalle completo de mi experiencia y formación."
+      en="Download my résumé as a PDF with the full detail of my experience and background."
+    />
+  </p>
+  <a
+    href={`${import.meta.env.BASE_URL}cv-ignacio-umana.pdf`}
+    download="CV-Ignacio-Umana.pdf"
+    class="inline-flex items-center gap-2 rounded-lg bg-copper px-6 py-3 text-sm font-bold text-copper-content transition-colors duration-200 hover:bg-copper-dark"
+  >
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+    </svg>
+    <T es="Descargar CV" en="Download Résumé" />
+  </a>
+</div>

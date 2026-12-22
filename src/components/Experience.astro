@@ -1,47 +1,67 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
 
+// Para agregar una experiencia nueva: duplica un bloque y completa es/en de date, title y description.
 const Experiences = [
   {
-    date: "Marzo 2026 - Actualidad",
-    title: "Associate Data Engineer - NTT Data",
-    description: "Desarrollo de pipelines de datos y dashboards automatizados para clientes del sector minero. Implementación de soluciones de ETL y análisis de datos utilizando herramientas como Python, SQL y Power BI.",
+    date: { es: "Marzo 2026 - Actualidad", en: "March 2026 - Present" },
+    title: { es: "Associate Data Engineer - NTT Data", en: "Associate Data Engineer - NTT Data" },
+    description: {
+      es: "Desarrollo de pipelines de datos y dashboards automatizados para clientes del sector minero. Implementación de soluciones de ETL y análisis de datos utilizando herramientas como Python, SQL y Power BI.",
+      en: "Development of data pipelines and automated dashboards for mining sector clients. Implementation of ETL and data analysis solutions using tools such as Python, SQL and Power BI.",
+    },
+    current: true,
     // link: "#"
   },
   {
-    date: "Agosto 2025 - Diciembre 2025",
-    title: "Memorista - Analista de Datos - CODELCO División Gabriela Mistral",
-    description: "Capstone Project en la Superintendencia de Ingeniería y Gestión Mina. Desarrollo de reportes KPI para rendimiento mina y desviaciones basadas en planificación, trabajando con datos de CAEX, Palas y Perforadoras.",
+    date: { es: "Agosto 2025 - Diciembre 2025", en: "August 2025 - December 2025" },
+    title: { es: "Memorista - Analista de Datos - CODELCO División Gabriela Mistral", en: "Thesis Intern - Data Analyst - CODELCO Gabriela Mistral Division" },
+    description: {
+      es: "Capstone Project en la Superintendencia de Ingeniería y Gestión Mina. Desarrollo de reportes KPI para rendimiento mina y desviaciones basadas en planificación, trabajando con datos de CAEX, Palas y Perforadoras.",
+      en: "Capstone project in the Mine Engineering and Management Superintendency. Development of KPI reports for mine performance and planning deviations, working with haul truck, shovel and drill rig data.",
+    },
     // link: "#"
   },
   {
-    date: "Enero 2025 - Marzo 2025",
-    title: "Práctica Profesional - Desarrollador Full-Stack FCAB",
-    description: "Migración y modernización de un sistema interno de Excelencia Operacional y Tecnología usando NestJS y Flutter. Optimización de procesos y mejora de rendimiento reemplazando API legacy por WebSockets.",
+    date: { es: "Enero 2025 - Marzo 2025", en: "January 2025 - March 2025" },
+    title: { es: "Práctica Profesional - Desarrollador Full-Stack FCAB", en: "Professional Internship - Full-Stack Developer, FCAB" },
+    description: {
+      es: "Migración y modernización de un sistema interno de Excelencia Operacional y Tecnología usando NestJS y Flutter. Optimización de procesos y mejora de rendimiento reemplazando API legacy por WebSockets.",
+      en: "Migration and modernization of an internal Operational Excellence and Technology system using NestJS and Flutter. Process optimization and performance improvement by replacing a legacy API with WebSockets.",
+    },
     // link: "#"
   },
   {
-    date: "Octubre 2024 - Diciembre 2024",
-    title: "Desarrollador Full-Stack - Dermacorpus Sercotec",
-    description: "Reducción de la tasa de abandono en agendamiento mediante una landing page integrada. Desarrollo con Next.js y NestJS, integración con AgendaPro, autenticación JWT y despliegue CI/CD.",
+    date: { es: "Octubre 2024 - Diciembre 2024", en: "October 2024 - December 2024" },
+    title: { es: "Desarrollador Full-Stack - Dermacorpus Sercotec", en: "Full-Stack Developer - Dermacorpus Sercotec" },
+    description: {
+      es: "Reducción de la tasa de abandono en agendamiento mediante una landing page integrada. Desarrollo con Next.js y NestJS, integración con AgendaPro, autenticación JWT y despliegue CI/CD.",
+      en: "Reduced booking drop-off rate through an integrated landing page. Built with Next.js and NestJS, integrated with AgendaPro, JWT authentication and CI/CD deployment.",
+    },
     // link: "#"
   },
   {
-    date: "Enero 2024 - Febrero 2024",
-    title: "Mentor y Profesor - Technovation Girls",
-    description: "Guía técnica y metodológica a equipos de jóvenes. Impartición de clases de diseño y desarrollo de aplicaciones móviles.",
+    date: { es: "Enero 2024 - Febrero 2024", en: "January 2024 - February 2024" },
+    title: { es: "Mentor y Profesor - Technovation Girls", en: "Mentor and Instructor - Technovation Girls" },
+    description: {
+      es: "Guía técnica y metodológica a equipos de jóvenes. Impartición de clases de diseño y desarrollo de aplicaciones móviles.",
+      en: "Technical and methodological guidance for teams of young students. Taught classes on mobile app design and development.",
+    },
     // link: "#"
   },
   {
-    date: "Marzo 2022 - Julio 2023",
-    title: "Documentador Técnico - TRICEL",
-    description: "Responsable de documentar procesos internos y creación del primer estatuto oficial de la carrera en el Tribunal Calificador de Elecciones.",
+    date: { es: "Marzo 2022 - Julio 2023", en: "March 2022 - July 2023" },
+    title: { es: "Documentador Técnico - TRICEL", en: "Technical Documenter - TRICEL" },
+    description: {
+      es: "Responsable de documentar procesos internos y creación del primer estatuto oficial de la carrera en el Tribunal Calificador de Elecciones.",
+      en: "Responsible for documenting internal processes and drafting the program's first official charter within the Electoral Qualifying Tribunal.",
+    },
     // link: "#"
   }
 ]
 ---
 
-<ol class="relative border-s border-white/20">
+<ol class="relative border-s border-fg/10">
     {
         Experiences.map(experience => (
             <li class="mt-10 ms-4">
@@ -50,4 +70,3 @@ const Experiences = [
         ))
     }
 </ol>
-

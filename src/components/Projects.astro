@@ -5,80 +5,32 @@ import * as dermacorpusImages from "../assets/images/dermacorpus/index.ts";
 import * as fcabImages from "../assets/images/fcab/index.ts";
 
 import Carousel from "./Carousel.astro";
+import T from "./T.astro";
 
 const TAGS = {
-  NEXTJS: {
-    label: "Next.js",
-    class: "bg-[#1a1a1a] text-white border border-white/10",
-    icon: Icons.NextIcon,
-  },
-  REACT: {
-    label: "React",
-    class: "bg-[#149ECA] text-white",
-    icon: Icons.ReactIcon,
-  },
-  REACTNATIVE: {
-    label: "React Native",
-    class: "bg-[#0D7A9F] text-white",
-    icon: Icons.ReactIcon,
-  },
-  STRIPE: {
-    label: "Stripe",
-    class: "bg-[#8B84FF] text-white",
-    icon: Icons.StripeIcon,
-  },
-  ASTRO: {
-    label: "Astro",
-    class: "bg-[#FF6B2C] text-white",
-    icon: Icons.AstroIcon,
-  },
-  TYPESCRIPT: {
-    label: "TypeScript",
-    class: "bg-[#2560A8] text-white",
-    icon: Icons.TypeScriptIcon,
-  },
-  EXPRESS: {
-    label: "Express.js",
-    class: "bg-[#1a1a1a] text-white border border-white/10",
-    icon: Icons.ExpressIcon,
-  },
-  MYSQL: {
-    label: "MySQL",
-    class: "bg-[#00758F] text-white",
-    icon: Icons.MySQLIcon,
-  },
-  GITHUB: {
-    label: "GitHub",
-    class: "bg-[#24292e] text-white",
-    icon: Icons.GitHubIcon,
-  },
-  CLOUDINARY: {
-    label: "Cloudinary",
-    class: "bg-[#DCE6FF] text-[#3448C5]",
-    icon: Icons.CloudinaryIcon,
-  },
-  DOCKER: {
-    label: "Docker",
-    class: "bg-[#0db7ed] text-white",
-    icon: Icons.DockerIcon,
-  },
-  FLUTTER: {
-    label: "Flutter",
-    class: "bg-[#E8F0FE] text-[#1E3A8A]",
-    icon: Icons.FlutterIcon,
-  },
-  SOCKETIO: {
-    label: "Socket.io",
-    class: "bg-[#1a1a1a] text-white border border-white/10",
-    icon: Icons.SocketIoIcon,
-  },
+  NEXTJS: { label: "Next.js", icon: Icons.NextIcon },
+  REACT: { label: "React", icon: Icons.ReactIcon },
+  REACTNATIVE: { label: "React Native", icon: Icons.ReactIcon },
+  STRIPE: { label: "Stripe", icon: Icons.StripeIcon },
+  ASTRO: { label: "Astro", icon: Icons.AstroIcon },
+  TYPESCRIPT: { label: "TypeScript", icon: Icons.TypeScriptIcon },
+  EXPRESS: { label: "Express.js", icon: Icons.ExpressIcon },
+  MYSQL: { label: "MySQL", icon: Icons.MySQLIcon },
+  GITHUB: { label: "GitHub", icon: Icons.GitHubIcon },
+  CLOUDINARY: { label: "Cloudinary", icon: Icons.CloudinaryIcon },
+  DOCKER: { label: "Docker", icon: Icons.DockerIcon },
+  FLUTTER: { label: "Flutter", icon: Icons.FlutterIcon },
+  SOCKETIO: { label: "Socket.io", icon: Icons.SocketIoIcon },
 };
 
+// Para agregar un proyecto nuevo: duplica un bloque y completa es/en de description (el título no se traduce, es el nombre propio del proyecto).
 const PROJECTS = [
   {
     title: "Vuelta al Mundo en 365 Platos",
-    description:
-      "E-commerce de platos internacionales desarrollado con React Native y Express.js. Implementa autenticación con Firebase, pasarela de pagos con Stripe y sistema de roles (admin/usuario). Los administradores gestionan el catálogo de productos mientras los usuarios pueden comprar, consultar su historial y actualizar su perfil. Base de datos MySQL para persistencia de datos.",
+    description: {
+      es: "E-commerce de platos internacionales desarrollado con React Native y Express.js. Implementa autenticación con Firebase, pasarela de pagos con Stripe y sistema de roles (admin/usuario). Los administradores gestionan el catálogo de productos mientras los usuarios pueden comprar, consultar su historial y actualizar su perfil. Base de datos MySQL para persistencia de datos.",
+      en: "International food e-commerce app built with React Native and Express.js. Implements Firebase authentication, Stripe payments and a role system (admin/user). Admins manage the product catalog while users can buy, view their order history and update their profile. MySQL database for data persistence.",
+    },
     link: "#",
     github: "#",
     images: [
@@ -93,8 +45,10 @@ const PROJECTS = [
   },
   {
     title: "Dermacorpus LandingPage",
-    description:
-      "Landing Page informativa desarrollada para Dermacorpus, un centro especializado en rehabilitación dermatofuncional y estética. El proyecto incluyó el diseño UX/UI basado en mockups validados con el cliente, la creación de secciones sobre servicios, catálogo, testimonios, ubicación, equipo y contacto, además de enlaces directos al sistema de reservas. La plataforma mejora la visibilidad online del negocio, reduce su dependencia de redes sociales y centraliza la información clave para sus pacientes.",
+    description: {
+      es: "Landing Page informativa desarrollada para Dermacorpus, un centro especializado en rehabilitación dermatofuncional y estética. El proyecto incluyó el diseño UX/UI basado en mockups validados con el cliente, la creación de secciones sobre servicios, catálogo, testimonios, ubicación, equipo y contacto, además de enlaces directos al sistema de reservas. La plataforma mejora la visibilidad online del negocio, reduce su dependencia de redes sociales y centraliza la información clave para sus pacientes.",
+      en: "Informational landing page built for Dermacorpus, a clinic specialized in dermato-functional rehabilitation and aesthetics. The project included UX/UI design based on mockups validated with the client, sections for services, catalog, testimonials, location, team and contact, plus direct links to the booking system. The platform improves the business's online visibility, reduces its reliance on social media and centralizes key information for patients.",
+    },
     link: "#",
     github: "#",
     images: [
@@ -111,8 +65,10 @@ const PROJECTS = [
   },
   {
     title: "Migración Sistema GTD – FCAB",
-    description:
-      "Proyecto desarrollado durante la práctica profesional en FCAB, enfocado en migrar el sistema 'Gráfico Tiempo Distancia' desde una arquitectura basada en APIs REST hacia una comunicación en tiempo real mediante sockets. Se implementó un backend en Express.js siguiendo principios de Clean Architecture y un frontend en Flutter estructurado con el patrón BLoC, manteniendo la funcionalidad del sistema original y mejorando su rendimiento. El trabajo incluyó elicitar requisitos, rediseñar consultas críticas, adaptar 10 queries del sistema, desarrollar la nueva interfaz, documentar el manual de usuario y validar el sistema con usuarios finales.",
+    description: {
+      es: "Proyecto desarrollado durante la práctica profesional en FCAB, enfocado en migrar el sistema 'Gráfico Tiempo Distancia' desde una arquitectura basada en APIs REST hacia una comunicación en tiempo real mediante sockets. Se implementó un backend en Express.js siguiendo principios de Clean Architecture y un frontend en Flutter estructurado con el patrón BLoC, manteniendo la funcionalidad del sistema original y mejorando su rendimiento. El trabajo incluyó elicitar requisitos, rediseñar consultas críticas, adaptar 10 queries del sistema, desarrollar la nueva interfaz, documentar el manual de usuario y validar el sistema con usuarios finales.",
+      en: "Project built during my professional internship at FCAB, focused on migrating the 'Graphic Time Distance' system from a REST API architecture to real-time communication via sockets. Implemented an Express.js backend following Clean Architecture principles and a Flutter frontend structured with the BLoC pattern, preserving the original system's functionality while improving performance. The work included requirements elicitation, redesigning critical queries, adapting 10 system queries, building the new interface, writing the user manual and validating the system with end users.",
+    },
     link: "#",
     github: "#",
     images: [
@@ -132,44 +88,34 @@ const PROJECTS = [
     const isExternalGithub = github !== "#";
     const isExternalLink = link !== "#";
     return (
-      <article class="group relative mb-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] transition-all duration-500 hover:border-yellow-300/20">
+      <article class="group relative mb-10 overflow-hidden rounded-2xl border border-fg/[0.08] bg-surface transition-colors duration-500 hover:border-copper/30">
 
-        {/* Línea de acento superior — aparece al hacer hover */}
+        {/* Línea de acento superior — siempre presente, se intensifica al hacer hover */}
         <div
           aria-hidden="true"
-          class="absolute left-0 top-0 z-10 h-0.5 w-full bg-yellow-300/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          class="absolute left-0 top-0 z-10 h-0.5 w-full bg-copper/40 transition-colors duration-500 group-hover:bg-copper"
         />
 
-        {/* Número de proyecto — flota sobre el carousel */}
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute right-4 top-3 z-10 select-none text-[72px] font-black leading-none text-white/[0.08]"
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <div class="overflow-hidden [&_*]:bg-transparent">
+        <div class="overflow-hidden [&_img]:bg-transparent">
           <Carousel images={images} id={`carousel-project-${index}`} />
         </div>
 
         <div class="flex flex-col gap-4 p-6">
 
-          <h3 class="text-xl font-bold leading-tight text-yellow-300/90">
+          <h3 class="text-xl font-bold leading-tight text-fg">
             {title}
           </h3>
 
-          <p class="text-sm leading-relaxed text-white/60">
-            {description}
+          <p class="text-sm leading-relaxed text-fg/60">
+            <T es={description.es} en={description.en} />
           </p>
 
           <div class="flex flex-wrap items-center justify-between gap-4">
 
-            <ul class="flex flex-wrap gap-2" aria-label="Tecnologías utilizadas">
+            <ul class="flex flex-wrap gap-2" data-i18n-aria-es="Tecnologías utilizadas" data-i18n-aria-en="Technologies used" aria-label="Tecnologías utilizadas">
               {tags.map((tag) => (
                 <li>
-                  <span
-                    class={`flex items-center gap-1.5 rounded-full py-1 px-3 text-xs font-semibold ${tag.class}`}
-                  >
+                  <span class="flex items-center gap-1.5 rounded-full border border-fg/10 bg-fg/5 py-1 px-3 text-xs font-medium text-fg/70 transition-colors duration-300 hover:border-copper/40 hover:bg-copper/10 hover:text-copper">
                     <tag.icon class="size-3.5" aria-hidden="true" />
                     {tag.label}
                   </span>
@@ -177,26 +123,38 @@ const PROJECTS = [
               ))}
             </ul>
 
-            {/* <div class="flex shrink-0 gap-2">
-              <a
-                href={github}
-                {...(isExternalGithub ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                class="flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-medium text-white/70 transition-all duration-200 hover:border-white/40 hover:bg-white/5 hover:text-white"
-                aria-label={`Ver código de ${title} en GitHub`}
-              >
-                <Icons.GitHubIcon class="size-4" aria-hidden="true" />
-                Código
-              </a>
-              <a
-                href={link}
-                {...(isExternalLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                class="flex items-center gap-2 rounded-lg bg-yellow-300/90 px-4 py-2 text-xs font-bold text-black transition-all duration-200 hover:bg-yellow-300"
-                aria-label={`Ver proyecto ${title} en vivo`}
-              >
-                Ver proyecto
-                <span aria-hidden="true">→</span>
-              </a>
-            </div> */}
+            {(isExternalGithub || isExternalLink) && (
+              <div class="flex shrink-0 gap-2">
+                {isExternalGithub && (
+                  <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-2 rounded-lg border border-fg/15 px-4 py-2 text-xs font-medium text-fg/70 transition-colors duration-200 hover:border-fg/30 hover:bg-fg/5 hover:text-fg"
+                    data-i18n-aria-es={`Ver código de ${title} en GitHub`}
+                    data-i18n-aria-en={`View ${title} code on GitHub`}
+                    aria-label={`Ver código de ${title} en GitHub`}
+                  >
+                    <Icons.GitHubIcon class="size-4" aria-hidden="true" />
+                    <T es="Código" en="Code" />
+                  </a>
+                )}
+                {isExternalLink && (
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-2 rounded-lg bg-copper px-4 py-2 text-xs font-bold text-copper-content transition-colors duration-200 hover:bg-copper-dark"
+                    data-i18n-aria-es={`Ver proyecto ${title} en vivo`}
+                    data-i18n-aria-en={`View ${title} live`}
+                    aria-label={`Ver proyecto ${title} en vivo`}
+                  >
+                    <T es="Ver proyecto" en="View project" />
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            )}
 
           </div>
         </div>

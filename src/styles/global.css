@@ -1,2 +1,131 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* Dirección "Técnico / Data & Industria": rampa grafito + un único acento cobre. */
+@theme {
+  --color-ink: #0c0a08;
+  --color-surface: #19130f;
+  --color-copper: #d98c4a;
+  --color-copper-dark: #a9652a;
+  --color-copper-content: #15100c;
+  --color-fg: #f5f1ec;
+}
+
+/* Modo claro: misma dirección, tokens invertidos. Oscuro es el valor por defecto. */
+html[data-theme="light"] {
+  --color-ink: #faf7f3;
+  --color-surface: #efe7de;
+  --color-copper: #b8661f;
+  --color-copper-dark: #8f4f17;
+  --color-fg: #1c1612;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping {
+    animation: none;
+  }
+}
+
+/* Toggle de tema: muestra el ícono que representa a dónde se puede cambiar. */
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+html[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+/* Idioma: oculta el fragmento <T> que no corresponde al idioma activo. */
+html[data-lang="es"] [lang="en"] {
+  display: none;
+}
+html[data-lang="en"] [lang="es"] {
+  display: none;
+}
+
+/* Selector ES/EN del header: resalta el idioma activo. */
+.lang-option {
+  color: var(--color-fg);
+  opacity: 0.5;
+}
+html[data-lang="es"] .lang-option[data-lang-option="es"],
+html[data-lang="en"] .lang-option[data-lang-option="en"] {
+  opacity: 1;
+  color: var(--color-copper);
+}
+
+/* Nav: línea animada bajo el link — fija en la sección activa, previsualizada al pasar el mouse. */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--color-copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.font-semibold::after {
+  transform: scaleX(1);
+}
+
+/* Entrada del hero: un único momento orquestado al cargar, no repetido en cada sección. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-enter > * {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-enter > *:nth-child(1) { animation-delay: 0ms; }
+.hero-enter > *:nth-child(2) { animation-delay: 90ms; }
+.hero-enter > *:nth-child(3) { animation-delay: 170ms; }
+.hero-enter > *:nth-child(4) { animation-delay: 250ms; }
+.hero-enter > *:nth-child(5) { animation-delay: 330ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter > * {
+    animation: none;
+  }
+}
+
+/*
+ * Revelado al hacer scroll: una única vez por elemento. Empieza visible por
+ * defecto (robusto sin JS); el script agrega "pre-reveal" recién al observar,
+ * así nunca queda contenido invisible si el JS no llega a correr.
+ */
+.reveal-group.pre-reveal > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 1.4s ease-out, transform 1.4s ease-out;
+}
+.reveal-group.pre-reveal.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-group.pre-reveal > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-group.pre-reveal > *:nth-child(2) { transition-delay: 160ms; }
+.reveal-group.pre-reveal > *:nth-child(3) { transition-delay: 320ms; }
+.reveal-group.pre-reveal > *:nth-child(4) { transition-delay: 480ms; }
+.reveal-group.pre-reveal > *:nth-child(5) { transition-delay: 640ms; }
+.reveal-group.pre-reveal > *:nth-child(6) { transition-delay: 800ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-group.pre-reveal > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
