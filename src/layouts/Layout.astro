@@ -11,7 +11,7 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0c0a08" />
     <title>{title}</title>
@@ -45,6 +45,19 @@ const { title, description } = Astro.props;
 
     <Footer />
 
+    <button
+      id="back-to-top"
+      type="button"
+      class="fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center rounded-full border border-copper/20 bg-copper text-copper-content shadow-lg transition-all duration-300 hover:bg-copper-dark"
+      data-i18n-aria-es="Volver arriba"
+      data-i18n-aria-en="Back to top"
+      aria-label="Volver arriba"
+    >
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
     <script>
       // Revela cada sección (con un leve stagger de sus hijos directos) la
       // primera vez que entra en pantalla, y no vuelve a animarla después.
@@ -64,6 +77,26 @@ const { title, description } = Astro.props;
         group.classList.add('pre-reveal');
         observer.observe(group);
       });
+
+      // Botón "volver arriba": aparece tras bajar un poco, siempre al alcance.
+      const backToTop = document.querySelector<HTMLButtonElement>('#back-to-top');
+      if (backToTop) {
+        const SHOWN = ['opacity-100', 'translate-y-0', 'pointer-events-auto'];
+        const HIDDEN = ['opacity-0', 'translate-y-2', 'pointer-events-none'];
+
+        const syncVisibility = () => {
+          const shouldShow = window.scrollY > 500;
+          backToTop.classList.remove(...(shouldShow ? HIDDEN : SHOWN));
+          backToTop.classList.add(...(shouldShow ? SHOWN : HIDDEN));
+        };
+        syncVisibility();
+        window.addEventListener('scroll', syncVisibility, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+        });
+      }
     </script>
   </body>
 </html>

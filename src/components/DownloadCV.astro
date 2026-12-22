@@ -1,5 +1,9 @@
 ---
 import T from "./T.astro";
+
+// BASE_URL no siempre trae "/" final (p.ej. "/portafolio-dev" en prod vs "/" en dev);
+// se normaliza para no terminar con una barra faltante o doble.
+const cvHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cv-ignacio-umana.pdf`;
 ---
 
 <div class="flex flex-col items-center gap-4 py-10 text-center">
@@ -13,7 +17,7 @@ import T from "./T.astro";
     />
   </p>
   <a
-    href={`${import.meta.env.BASE_URL}cv-ignacio-umana.pdf`}
+    href={cvHref}
     download="CV-Ignacio-Umana.pdf"
     class="inline-flex items-center gap-2 rounded-lg bg-copper px-6 py-3 text-sm font-bold text-copper-content transition-colors duration-200 hover:bg-copper-dark"
   >
