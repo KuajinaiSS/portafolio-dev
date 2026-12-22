@@ -110,20 +110,35 @@ import T from "./T.astro";
   }
   syncToggleLabel();
 
-  themeToggle?.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const next = isLight ? 'dark' : 'light';
+  function applyTheme(next: 'dark' | 'light') {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     syncToggleLabel();
     const meta = document.querySelector('meta[name="theme-color"]');
     meta?.setAttribute('content', next === 'light' ? '#faf7f3' : '#0c0a08');
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    const startViewTransition = (document as any).startViewTransition?.bind(document);
+
+    // Crossfade real de toda la página (screenshot del estado anterior vs. el nuevo),
+    // nativo del navegador; si no está disponible o hay reduced-motion, swap directo.
+    if (startViewTransition && !prefersReducedMotion) {
+      startViewTransition(() => applyTheme(next));
+    } else {
+      applyTheme(next);
+    }
   });
 
   // --- Idioma: el texto se desvanece y vuelve a aparecer, no la pantalla entera ---
   const langToggles = document.querySelectorAll<HTMLButtonElement>('[data-lang-option]');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FADE_MS = 160;
+  const FADE_MS = 180;
+  // Nunca llega a 0: si ambas fases tocaran opacidad 0 habría un instante sin
+  // texto (se perdía el efecto de "crossfade" y se sentía como un corte).
+  const MIN_OPACITY = 0.15;
 
   function applyLang(lang: 'es' | 'en') {
     document.documentElement.setAttribute('data-lang', lang);
@@ -138,34 +153,42 @@ import T from "./T.astro";
     // y animaba la página entera en vez de solo el texto.
     const outgoing = document.querySelectorAll<HTMLElement>(`.i18n-text[lang="${currentLang()}"]`);
     const incoming = document.querySelectorAll<HTMLElement>(`.i18n-text[lang="${lang}"]`);
+    const TRANSITION = `opacity ${FADE_MS}ms ease, filter ${FADE_MS}ms ease`;
 
     outgoing.forEach((el) => {
-      el.style.transition = `opacity ${FADE_MS}ms ease`;
-      el.style.opacity = '0';
+      el.style.transition = TRANSITION;
+      el.style.opacity = String(MIN_OPACITY);
+      el.style.filter = 'blur(4px)';
     });
     incoming.forEach((el) => {
       el.style.transition = 'none';
-      el.style.opacity = '0';
+      el.style.opacity = String(MIN_OPACITY);
+      el.style.filter = 'blur(4px)';
     });
 
     setTimeout(() => {
-      applyLang(lang); // acá se produce el swap real (display:none) ya con todo invisible
+      applyLang(lang); // swap real (display:none) con el texto entrante ya pre-armado en MIN_OPACITY, nunca en 0
       outgoing.forEach((el) => {
         el.style.opacity = '';
+        el.style.filter = '';
         el.style.transition = '';
       });
 
       void document.body.offsetHeight; // fuerza reflow antes de animar la entrada
       incoming.forEach((el) => {
-        el.style.transition = `opacity ${FADE_MS}ms ease`;
+        el.style.transition = TRANSITION;
       });
       requestAnimationFrame(() => {
-        incoming.forEach((el) => { el.style.opacity = '1'; });
+        incoming.forEach((el) => {
+          el.style.opacity = '1';
+          el.style.filter = 'blur(0px)';
+        });
       });
 
       setTimeout(() => {
         incoming.forEach((el) => {
           el.style.opacity = '';
+          el.style.filter = '';
           el.style.transition = '';
         });
       }, FADE_MS + 40);
