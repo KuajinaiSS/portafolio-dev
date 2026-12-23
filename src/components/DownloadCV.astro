@@ -1,9 +1,22 @@
 ---
+import QRCode from "qrcode";
 import T from "./T.astro";
 
 // BASE_URL no siempre trae "/" final (p.ej. "/portafolio-dev" en prod vs "/" en dev);
 // se normaliza para no terminar con una barra faltante o doble.
-const cvHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cv-ignacio-umana.pdf`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const siteOrigin = Astro.site?.origin ?? "https://kuajinaiss.github.io";
+const pageURL = `${siteOrigin}${base}/`;
+const cvHref = `${base}/cv-ignacio-umana.pdf`;
+
+// El QR se genera una sola vez al compilar (sin depender de un servicio externo
+// en tiempo real). Siempre negro sobre blanco, sin importar el tema del sitio,
+// porque eso es lo que garantiza buena lectura por la cámara.
+const qrSvg = await QRCode.toString(pageURL, {
+  type: "svg",
+  margin: 1,
+  color: { dark: "#15100c", light: "#ffffff" },
+});
 ---
 
 <div class="flex flex-col items-center gap-4 py-10 text-center">
@@ -16,14 +29,71 @@ const cvHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cv-ignacio-umana.
       en="Download my résumé as a PDF with the full detail of my experience and background."
     />
   </p>
-  <a
-    href={cvHref}
-    download="CV-Ignacio-Umana.pdf"
-    class="inline-flex items-center gap-2 rounded-lg bg-copper px-6 py-3 text-sm font-bold text-copper-content transition-colors duration-200 hover:bg-copper-dark"
-  >
-    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
-    </svg>
-    <T es="Descargar CV" en="Download Résumé" />
-  </a>
+  <div class="flex items-stretch gap-3">
+    <a
+      href={cvHref}
+      download="CV-Ignacio-Umana.pdf"
+      class="inline-flex h-11 items-center gap-2 rounded-lg bg-copper px-6 text-sm font-bold text-copper-content transition-colors duration-200 hover:bg-copper-dark"
+    >
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+      </svg>
+      <T es="Descargar CV" en="Download Résumé" />
+    </a>
+
+    <button
+      type="button"
+      id="qr-open-btn"
+      class="flex h-11 w-11 items-center justify-center rounded-lg border border-fg/15 text-fg/70 transition-colors duration-200 hover:border-copper/40 hover:bg-fg/5 hover:text-fg"
+      data-i18n-aria-es="Mostrar código QR del portafolio"
+      data-i18n-aria-en="Show portfolio QR code"
+      aria-label="Mostrar código QR del portafolio"
+    >
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M14 14h3v3h-3zM14 20h3M20 14v3M17 20h3v-3" />
+      </svg>
+    </button>
+  </div>
 </div>
+
+<dialog id="qr-dialog" class="m-auto rounded-2xl border border-copper/20 bg-white p-6 text-center backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+  {/* El <dialog> necesita su position:fixed nativo intacto para centrarse;
+      el ancla para el botón "cerrar" va en este wrapper, no en el dialog. */}
+  <div class="relative">
+    <button
+      type="button"
+      id="qr-dialog-close"
+      class="absolute right-0 top-0 flex size-7 items-center justify-center rounded-full text-black/50 transition-colors hover:bg-black/5 hover:text-black"
+      data-i18n-aria-es="Cerrar"
+      data-i18n-aria-en="Close"
+      aria-label="Cerrar"
+    >
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <p class="mb-3 text-sm font-medium text-black">
+      <T es="Escanea para abrir este portafolio" en="Scan to open this portfolio" />
+    </p>
+    <div class="mx-auto w-56 [&_svg]:h-full [&_svg]:w-full" set:html={qrSvg} />
+    <p class="mt-3 break-all text-xs text-black/50">{pageURL}</p>
+  </div>
+</dialog>
+
+<script>
+  const openBtn = document.querySelector<HTMLButtonElement>('#qr-open-btn');
+  const dialog = document.querySelector<HTMLDialogElement>('#qr-dialog');
+  const closeBtn = document.querySelector<HTMLButtonElement>('#qr-dialog-close');
+
+  openBtn?.addEventListener('click', () => dialog?.showModal());
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  // Cerrar al hacer click en el backdrop (fuera de la tarjeta del diálogo).
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
